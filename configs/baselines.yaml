@@ -1,0 +1,5 @@
+models:
+  vgg16: {backbone: vgg16, pretrained: true}
+  vgg19: {backbone: vgg19, pretrained: true}
+  resnet: {backbone: resnet50, pretrained: true}
+  cnn_attention: {backbone: vgg16, pretrained: true, embed_channels: 256}

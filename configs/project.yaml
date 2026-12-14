@@ -1,0 +1,45 @@
+project_owner: "Md Zakir Hossain"
+github_username: "MdZakirHossain01"
+github_repository: "alzheimers-camcnn-md-zakir-hossain"
+dataset:
+  name: "Augmented Alzheimer MRI Dataset"
+  source_url: "https://www.kaggle.com/datasets/uraninjo/augmented-alzheimer-mri-dataset"
+  download_url: "https://www.kaggle.com/api/v1/datasets/download/uraninjo/augmented-alzheimer-mri-dataset"
+  archive_sha256: "87b0be89d24a55d03da8774129a924588c7841b14cb44cebe9865851028edbf4"
+  download_date: "2026-12-14"
+  license: "GNU LGPL 3.0 (as stated on the Kaggle page)"
+  root: "data/raw/extracted"
+  original_dir: "OriginalDataset"
+  augmented_dir: "AugmentedAlzheimerDataset"
+  image_size: [128, 128]
+  # order = class index
+  class_dirs: ["NonDemented", "VeryMildDemented", "MildDemented", "ModerateDemented"]
+  class_names: ["Non-Demented", "Very Mild Demented", "Mild Demented", "Moderate Demented"]
+  expected_total_images: 33984
+training:
+  seed: 42
+  folds: 5
+  batch_size: 32
+  epochs: 30
+  augmented_protocol_epochs: 8
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  early_stopping_patience: 8
+  mixed_precision: true
+  class_weighted_loss: true
+augmentation:
+  shift: 0.1
+  shear_deg: 10.0
+  rotation_deg: 15.0
+  zoom: 0.1
+  # The paper lists flipping. Disable here if laterality matters for your use.
+  horizontal_flip: true
+  vertical_flip: false
+evaluation:
+  split_unit: "inferred image block (the dataset has no patient identifiers)"
+  # 32x32 thumbnail correlation. 0.99 splits the 6,400 originals into 200 blocks of 32.
+  near_duplicate_correlation: 0.99
+  metric_average: "macro"
+  bootstrap_resamples: 2000
+output:
+  dpi: 300

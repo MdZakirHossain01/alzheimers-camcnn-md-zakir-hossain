@@ -1,0 +1,5 @@
+class_name,blocks,smallest,largest
+MildDemented,28,32,32
+ModerateDemented,2,32,32
+NonDemented,100,32,32
+VeryMildDemented,70,32,32

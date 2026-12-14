@@ -1,0 +1,9 @@
+folder,class,images
+original,Non-Demented,3200
+original,Very Mild Demented,2240
+original,Mild Demented,896
+original,Moderate Demented,64
+augmented,Non-Demented,9600
+augmented,Very Mild Demented,8960
+augmented,Mild Demented,8960
+augmented,Moderate Demented,6464

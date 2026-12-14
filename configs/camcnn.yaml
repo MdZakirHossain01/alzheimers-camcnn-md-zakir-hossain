@@ -1,0 +1,20 @@
+# Every value the paper leaves unstated is an implementation assumption.
+model: camcnn
+stream1_backbone: vgg16        # assumption: paper does not name CNN1
+stream2_backbone: resnet34     # assumption: paper does not name CNN2
+pretrained: true               # ImageNet; all layers fine-tuned
+embed_channels: 256
+fusion: sum                    # sum (paper) | entropy (optional interpretation)
+attention: true
+mask_init_bias: 0.0
+losses:
+  b_low: 0.25                  # assumption: paper gives no value
+  b_high: 0.60                 # assumption
+  cns_mode: paper_literal      # KL * m_cns as printed | hinge: max(KL - m_cns, 0)
+  cns_margin: 1.0
+  rank_margin: 0.05
+  lambda_sm: 1.0
+  lambda_cns: 0.1
+  lambda_rank: 0.1
+  lambda_entropy: 0.0          # "entropy addition" is never defined in the paper
+  lambda_aux: 0.5              # cross-entropy on the two stream heads (needed to train y and y')

@@ -1,0 +1,7 @@
+folder,partition,images,NonDemented,VeryMildDemented,MildDemented,ModerateDemented
+original,train,3808,1920,1344,512,32
+original,val,1280,640,448,192,0
+original,test,1312,640,448,192,32
+augmented,train,27187,7680,7168,7168,5171
+augmented,val,3398,960,896,896,646
+augmented,test,3399,960,896,896,647
